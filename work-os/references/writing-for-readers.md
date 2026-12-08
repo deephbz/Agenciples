@@ -1,7 +1,7 @@
 ---
 purpose: Make every text usable by its reader, and own the writing register.
-scope: Reader coordinates, agent and human audiences, final messages and updates between tool calls, status reports, order, words, numbers, register, communication shape, accepted-state writing, residue test.
-out-of-scope: Where a fact lives (intent-and-interfaces.md); envelope placement (conventions.md).
+scope: Reader coordinates, agent and human audiences, human-facing vs. internal artifacts, final messages and updates between tool calls, status reports, order, words, numbers, register, communication shape, accepted-state writing, residue test.
+out-of-scope: Where a fact lives (intent-and-interfaces.md); envelope placement (conventions.md); change composition (change-composition.md).
 ---
 
 # Writing for readers
@@ -109,6 +109,23 @@ Good: We report each of your requests as blocked, in progress, or done.
       after you accept it? We propose hand-over: you then see a request once
       at the end instead of twice.
 ```
+
+## Human-facing vs. internal artifacts
+
+Intra-team and inter-team artifacts keep agents coordinated: worker
+outputs, inter-team handoff documents, scratch analyses, and internal logs.
+They belong in agent trajectories and project storage. Keep raw internal
+churn off the human's desk.
+
+Because human bandwidth is narrow, a Super Agent or Project Team Leader
+presents only two deliverable types to the human:
+
+1. **Source bundle changes**: conceptual pull requests and atomic commits
+   into relevant repositories (change-composition.md).
+2. **Report artifacts**: richly visual documents (diagrams, charts,
+   interactive HTML views, data-driven comparisons) that build shared
+   understanding or support a decision. Update existing reports or add new
+   ones as collaborative discussion refines direction.
 
 ## Give a reason to care, then the answer
 

@@ -1,7 +1,7 @@
 ---
 purpose: State the few conventions that every artifact follows.
 scope: Envelope placement, context.md and the journal, the three storage locations, retention.
-out-of-scope: Meaning of envelope fields (intent-and-interfaces.md); the register (writing-for-readers.md).
+out-of-scope: Meaning of envelope fields (intent-and-interfaces.md); the register (writing-for-readers.md); agent layers and loops (runtime-and-continuity.md).
 ---
 
 # Conventions
@@ -49,25 +49,34 @@ A project keeps two continuity files with opposite rules:
 
 The next session boots from `context.md` and reads the journal only to learn
 why. Detail grows from diagram to `context.md` to journal. Add no other
-continuity file.
+continuity file. Keep `context.md` and `journal.md` in project storage by
+default so product repositories stay dedicated to their own source bundles.
 
 ## Three storage locations
 
-Each artifact that must survive lives in exactly one storage location:
+Each artifact that must survive lives in the storage location that matches
+its responsibility:
 
-1. **Repository**: reusable, maintained, versioned source.
-2. **Project workspace**: task-specific scaffolding, such as driver scripts,
-   notebooks, experiment shells, and run manifests. When the team versions
-   this scaffolding, its repository is the location. Keep it out of unrelated
-   repositories.
-3. **Shared storage**: final reports, large datasets, model outputs, and data
-   that several workers read.
+1. **Repository**: versioned source bundles serving the repository's own
+   business purpose. Keep project churn and agent continuity out of
+   unrelated repositories.
+2. **Project storage**: project continuity (`context.md`, `journal.md`),
+   leader–worker instructions and tasks, intermediate exploration (often
+   ten times the final repository diff), and human-facing report artifacts.
+   Place it in an untracked, ignored directory inside a repository, in a
+   dedicated local project directory, or on shared cloud storage when
+   distributed compute needs shared access.
+3. **Context store**: cross-project navigation organized by Areas and
+   Projects: pointers, summaries, distilled progress, final deliverable
+   links, and derived views. Keep raw code and project churn out of it.
 
-A storage location sets where an artifact lives; retention below sets its
-lifetime. Temporary directories, home folders, desktops, and scratch mounts
-are ephemeral. If losing a file there would matter, move it to a storage
-location. Decide once which location each artifact type uses. A new turn or
-a new experiment is no reason for a new location.
+Large shared datasets and model outputs live in shared data storage
+referenced by pointer. A storage location sets where an artifact lives;
+retention below sets its lifetime. Temporary directories, home folders,
+desktops, and scratch mounts are ephemeral. If losing a file there would
+matter, move it to a storage location. Decide once which location each
+artifact type uses. A new turn or a new experiment is no reason for a new
+location.
 
 ## Retention
 

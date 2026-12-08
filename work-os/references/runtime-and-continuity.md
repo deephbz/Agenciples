@@ -1,7 +1,7 @@
 ---
 purpose: Keep work continuous across sessions, agents, models, and tools.
-scope: Harness design, runtime and applications, work identity, information classes, write-back, ratification, re-anchoring.
-out-of-scope: The format of context.md and the journal (conventions.md).
+scope: Harness design, layered work organization, inner and outer loops, runtime and applications, work identity, information classes, write-back, ratification, re-anchoring.
+out-of-scope: Storage locations and the format of context.md and the journal (conventions.md).
 ---
 
 # Runtime and continuity
@@ -20,10 +20,46 @@ after these answers. Agent visibility, throughput, tool calls, and cost are
 signals. Attention quality, context recovery, and continuity of deep work
 are the objective.
 
+## Layered work organization
+
+Work splits into passive records (repositories, project storage, context
+store) and proactive agents that act on them. Three agent layers and
+scheduled background loops protect human attention across many concurrent
+projects:
+
+- **Super Agent and context store** (everlasting). One or a few long-lived
+  Super Agents pair with a context store (conventions.md) organized into
+  standing **Areas** and bounded **Projects**. Scheduled loops feed digests
+  into it: an **inner loop** reads local and cloud agent work across
+  devices, and an **outer loop** reads external accounts and messages. A
+  Super Agent hops on and off all or a subset of Project Team Leaders on
+  demand to supervise or dispatch cross-team work.
+- **Project Team Leader and project storage** (project lifetime, days to
+  months). Each Project Team Leader owns one project's exploration,
+  coordination, and delivery into target repositories. Several teams often
+  work concurrently on overlapping repositories (change-composition.md).
+  Each project uses dedicated project storage (conventions.md).
+- **Ephemeral Workers** (task lifetime). A Project Team Leader spawns
+  Workers against the team's task graph and project context. Each Worker
+  holds small local state, so losing or recreating one is cheap. The
+  harness still avoids loss on a best-effort basis to reduce practical
+  friction and blast radius.
+
+The human talks directly to a Project Team Leader when focusing on one
+project, and talks to a Super Agent for higher-level supervision or
+cross-team dispatch.
+
+Each passive layer owns a distinct responsibility: a repository serves its
+own business purpose, project storage serves project execution and
+evolution, and the context store serves cross-project orientation. Because
+those responsibilities stay separate, a repository works cleanly at its
+branch tip without agent memory or project storage, and a project team
+works cleanly without the context store.
+
 ## Thin runtime, replaceable applications
 
 The runtime is the small part that survives every change of model, tool, or
-host: the agent loop, plain files (markdown, SQLite), git, `context.md`,
+host: the agent loop, plain files (markdown, SQLite), git/jj, `context.md`,
 and the journal. Every other tool is an application: a tracker, a dashboard,
 a search index, a memory service, a CI system. The agent uses an application through a CLI, a
 skill, or an API, and keeps the state of the work in the runtime. So you can

@@ -19,15 +19,27 @@ organization accumulates nothing. The usual failures: silent scope changes,
 tests that encode guesses, traces taken as proof, summaries that replace raw
 evidence, and rejected designs that leak into current text.
 
+From an epistemic view, software, configuration, documentation, and
+principles form one versioned knowledge base, tended like an evergreen
+digital garden. Each commit distills fallible knowledge that later work can
+challenge and refine. Growing knowledge should shrink total complexity by
+keeping layered design and progressive disclosure while pruning accidental
+complexity.
+
 ## One human, many agents
 
 Agenciples serves one human who directs many agents. The culture is a
 start-up's: a few conventions, much flexibility, and fast decisions. The
 human sets intent and ratifies durable guidance and changes of intent. Agents
 search, decide reversible choices inside the envelope, and work in parallel.
-Effort goes to the real field work: the research, the product, the data. The
-harness gets the minimum that keeps it out of the way. A harness serves the
-human's decision loop
+Three proactive agent layers scale human attention across concurrent
+projects: an everlasting Super Agent, project-lifetime Team Leaders, and
+ephemeral Workers. They pair with three passive layers (context store,
+project storage, and target repositories) plus scheduled background loops.
+Because each passive layer owns a distinct responsibility, repositories
+stay self-contained and project teams stay independent. Effort goes to the real field work: the research,
+the product, the data. The harness gets the minimum that keeps it out of the
+way. A harness serves the human's decision loop
 ([runtime-and-continuity.md](work-os/references/runtime-and-continuity.md)).
 
 The corpus has three levels. The snippet is always on and states seven

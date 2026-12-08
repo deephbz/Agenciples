@@ -1,6 +1,6 @@
 ---
 purpose: Keep the intent of each change recoverable and reviewable while many agents edit one codebase.
-scope: Work headed for review; base, changes, amend or sibling or stack, isolated and integrated review, descriptions, handoff.
+scope: Work headed for review; problems, conceptual pull requests, commits, base, mega-merge topology, amend or sibling or stack, isolated and integrated review, descriptions, handoff.
 out-of-scope: Exploration (parallel-work.md, research-artifacts.md); shipping a bit (ship-a-bit).
 non-goal: Teaching VCS commands.
 ---
@@ -33,6 +33,47 @@ and review surface.
 
 A stacked change can be reviewable on its own without applying on its own to
 the product base.
+
+## Problem, conceptual PR, and commit
+
+A **problem** (a concrete gap, defect, bottleneck, or unneeded complexity)
+defines one business-oriented work unit.
+
+- A **commit** is an atomic technical step with a narrow scope: one
+  refactor, one cleanup, or one feature built on cleaned infrastructure.
+- A **conceptual PR** pairs a review description with a contiguous range of
+  commits on one linear chain. The description states the problem, the
+  solution, the architecture delta, and human-friendly visuals such as
+  diagrams or charts. A conceptual PR does not depend on GitHub; it can be
+  a GitHub pull request, a self-contained HTML review bundle, or a local
+  review view.
+
+One linear chain can ship as one conceptual PR, or split into consecutive,
+non-overlapping stacked conceptual PRs for review. Orthogonal chains target
+the same release branch and merge in any order.
+
+## Concurrent multi-team topology
+
+Several Project Teams often edit overlapping repositories at the same time.
+Prefer `jj` over Git for multiple in-flight workstreams, using this
+mega-merge topology:
+
+```text
+origin/main ── [empty shared base]
+                    ├── chain A: c1 ── c2 ── c3 ──┐  (one PR, or stacked PRs)
+                    ├── chain B: b1 ── b2 ────────┼── [mega-merge] ── [wip]
+                    └── chain C: d1 ──────────────┘  (independent merge order)
+```
+
+1. Create one empty **shared base** commit on top of the release or main
+   branch. Every local linear chain shares this parent.
+2. Put each business-independent workstream on its own **linear chain** of
+   atomic commits rooted at that shared base.
+3. Combine all active chains into one **mega-merge** commit as the daily
+   integration state.
+4. Put quick experiments or ad hoc edits above the mega-merge. Promote
+   successful edits back into their owning linear chain, or discard them.
+   Clean work leaves zero commits above the mega-merge.
 
 ## Before you edit
 

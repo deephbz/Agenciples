@@ -19,8 +19,9 @@ its place in the graph.
 
 Load the `work-os` skill and read `references/change-composition.md` in its
 directory before step 1. Every `references/` path in this skill is in the
-`work-os` directory. Its terms (product base, change, dependency frontier,
-isolated contribution, integrated result) are the vocabulary of this skill.
+`work-os` directory. Its terms (problem, conceptual PR, product base, change,
+dependency frontier, isolated contribution, integrated result) are the
+vocabulary of this skill.
 
 ## Operating rules
 
@@ -158,9 +159,10 @@ Pick the pattern by repository or human preference. Ask when neither exists.
   top of them.
 - **Duplicate.** Copy the bit's revisions and rebase the copies onto the
   product base. The original graph stays unchanged.
-- **Split and mega-merge.** Move the bit into its own lineage on the product
-  base. Then merge that lineage back where the bit came from, so the merge
-  revision's snapshot equals the snapshot at the end of step 4.
+- **Split and mega-merge.** Move the bit into its own linear chain on the
+  shared base. Then merge that chain back into the integration commit so
+  the merge revision's snapshot equals the snapshot at the end of step 4
+  (preferred multi-team topology in `references/change-composition.md`).
 
 ```
 Reorder          Duplicate              Split and mega-merge

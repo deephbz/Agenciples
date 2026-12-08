@@ -1,6 +1,6 @@
 ---
 purpose: Turn human intent into envelopes, ontologies, and interfaces that agents search inside.
-scope: Envelope fields, declared and observed halves, scope change, review, ontology, agent interfaces, views, boundaries, dependency facts, where facts live.
+scope: Envelope fields, declared and observed halves, scope change, review, ontology, agent interfaces, views, boundaries, dependency facts, where facts live, epistemic refinement.
 out-of-scope: Envelope placement (conventions.md); sentence style (writing-for-readers.md).
 ---
 
@@ -193,6 +193,15 @@ to which copy is authoritative.
   no longer hold. Each promotion also upgrades its verification.
 
 Re-allocate at milestones and at each new research start.
+
+## Software is versioned knowledge
+
+Code, configuration, documentation, and principles form one versioned
+knowledge base, tended like an evergreen digital garden. Each artifact
+states distilled knowledge that later work can question, challenge, and
+refine. Growing knowledge should shrink total complexity. Keep layered
+design and progressive disclosure, and prune accidental complexity as
+understanding sharpens.
 
 ## One medium, chosen by verifiability
 

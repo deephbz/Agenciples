@@ -59,7 +59,7 @@ under a clear name in their storage location. Intermediates are disposable
 
 ## Backend first
 
-Humans read visuals. Agents operate on structured text. The canonical form
+Humans read visual report artifacts (writing-for-readers.md). Agents operate on structured text. The canonical form
 of a result is its machine-operable record, and a figure is a rendering of
 it. A chart whose data is gone is a screenshot. Lose the figure and you
 regenerate it. Lose the backend and the result is gone.
